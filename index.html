@@ -1,0 +1,1017 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ABC Upper Class | Tanzania</title>
+
+<style>
+:root {
+  --navy:#071b49;
+  --blue:#123b78;
+  --gold:#ffbf00;
+  --white:#ffffff;
+  --green:#16a34a;
+  --red:#dc4444;
+  --gray:#eef2f8;
+}
+
+* {
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+
+body {
+  font-family:Arial,sans-serif;
+  background:#f4f6fb;
+  color:#17233d;
+}
+
+header {
+  background:var(--navy);
+  color:white;
+  padding:18px 5%;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:15px;
+}
+
+.logo {
+  color:var(--gold);
+  font-size:25px;
+  font-weight:900;
+}
+
+.logo span {
+  display:block;
+  color:white;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-top:5px;
+}
+
+nav {
+  display:flex;
+  gap:17px;
+  flex-wrap:wrap;
+}
+
+nav a {
+  color:white;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:bold;
+}
+
+nav a:hover {
+  color:var(--gold);
+}
+
+.login {
+  background:var(--gold);
+  padding:11px 17px;
+  border-radius:8px;
+  color:var(--navy);
+  font-weight:bold;
+}
+
+.hero {
+  background:linear-gradient(120deg,#06183e,#174c91);
+  color:white;
+  padding:55px 18px;
+  text-align:center;
+}
+
+.hero h1 {
+  font-size:clamp(28px,5vw,48px);
+  margin-bottom:12px;
+}
+
+.hero p {
+  margin-bottom:20px;
+  font-size:17px;
+}
+
+.hero-bus {
+  max-width:650px;
+  margin:25px auto;
+  background:linear-gradient(130deg,#ffca05,#e5a500);
+  color:var(--navy);
+  border:7px solid #10234a;
+  border-radius:28px 55px 20px 20px;
+  padding:25px;
+  box-shadow:0 12px 30px #0005;
+}
+
+.hero-bus h2 {
+  color:var(--navy);
+  font-size:30px;
+}
+
+.bus-window {
+  background:#102c59;
+  color:white;
+  padding:24px;
+  margin-top:15px;
+  border-radius:12px;
+  font-size:26px;
+}
+
+.hero-stats {
+  font-weight:bold;
+  line-height:2;
+}
+
+main {
+  max-width:1150px;
+  margin:auto;
+  padding:25px 15px;
+}
+
+.section {
+  background:white;
+  padding:24px;
+  border-radius:15px;
+  margin-bottom:23px;
+  box-shadow:0 5px 20px #071b4910;
+}
+
+h2 {
+  color:var(--navy);
+  margin-bottom:18px;
+}
+
+label {
+  display:block;
+  font-weight:bold;
+  margin-bottom:7px;
+  font-size:13px;
+}
+
+input,select {
+  width:100%;
+  padding:13px;
+  border:1px solid #cbd4e2;
+  border-radius:8px;
+  font-size:14px;
+  background:white;
+}
+
+button {
+  background:var(--gold);
+  color:var(--navy);
+  border:0;
+  padding:13px 18px;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover {
+  filter:brightness(.94);
+}
+
+.search-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+.full {
+  grid-column:1/-1;
+}
+
+.search-button {
+  width:100%;
+  margin-top:20px;
+}
+
+.result {
+  display:none;
+  background:#fff7dc;
+  padding:18px;
+  border-radius:10px;
+  margin-top:18px;
+  line-height:1.8;
+}
+
+.classes {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+}
+
+.class-card {
+  background:#f1f4fa;
+  padding:20px;
+  border-radius:12px;
+  text-align:center;
+  border:1px solid #e1e6ef;
+}
+
+.class-card h3 {
+  color:var(--navy);
+  margin-bottom:12px;
+}
+
+.class-card p {
+  line-height:1.5;
+}
+
+.price {
+  font-size:19px;
+  color:#a06d00;
+  font-weight:bold;
+  margin-top:13px;
+}
+
+/* SEAT SELECTION */
+
+.seat-area {
+  background:#f5f7fb;
+  border:1px solid #dce3ef;
+  padding:20px;
+  border-radius:15px;
+  margin-top:20px;
+}
+
+.seat-heading {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:10px;
+}
+
+.seat-heading h3 {
+  color:var(--navy);
+}
+
+.legend {
+  display:flex;
+  flex-wrap:wrap;
+  gap:15px;
+  margin:18px 0;
+}
+
+.legend-item {
+  display:flex;
+  align-items:center;
+  gap:6px;
+  font-size:12px;
+}
+
+.dot {
+  width:13px;
+  height:13px;
+  border-radius:4px;
+}
+
+.available-dot {background:var(--green)}
+.booked-dot {background:var(--red)}
+.selected-dot {background:#e8a900}
+
+.bus-layout {
+  background:white;
+  border:3px solid #b9c5d8;
+  border-radius:55px 55px 20px 20px;
+  padding:25px 12px;
+  max-width:420px;
+  margin:20px auto;
+}
+
+.driver {
+  text-align:center;
+  padding:12px;
+  margin-bottom:20px;
+  background:#e8edf6;
+  border-radius:12px;
+  font-weight:bold;
+  color:var(--navy);
+}
+
+.seats {
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:12px 7px;
+  align-items:center;
+}
+
+.seat {
+  background:var(--green);
+  color:white;
+  border:2px solid transparent;
+  border-radius:8px 8px 5px 5px;
+  min-width:0;
+  padding:12px 2px;
+  font-size:12px;
+}
+
+.seat:hover:not(:disabled) {
+  border-color:var(--navy);
+  transform:scale(1.04);
+}
+
+.seat.booked {
+  background:var(--red);
+  cursor:not-allowed;
+  opacity:.85;
+}
+
+.seat.selected {
+  background:#e8a900;
+  color:#17233d;
+  border-color:#9a6900;
+}
+
+.seat:disabled {
+  cursor:not-allowed;
+}
+
+.aisle {
+  visibility:hidden;
+}
+
+.seat-summary {
+  background:white;
+  padding:16px;
+  border-radius:10px;
+  line-height:2;
+  margin-top:15px;
+}
+
+.seat-summary strong {
+  color:var(--navy);
+}
+
+.seat-actions {
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  margin-top:15px;
+}
+
+.secondary {
+  background:#dce4f1;
+  color:var(--navy);
+}
+
+table {
+  width:100%;
+  border-collapse:collapse;
+  min-width:600px;
+}
+
+th {
+  background:var(--navy);
+  color:white;
+}
+
+td,th {
+  padding:13px;
+  border-bottom:1px solid #ddd;
+  text-align:left;
+}
+
+.table-scroll {
+  overflow-x:auto;
+}
+
+.booking-grid {
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:15px;
+}
+
+footer {
+  background:var(--navy);
+  color:white;
+  padding:30px 15px;
+  text-align:center;
+  line-height:2;
+}
+
+footer strong {
+  color:var(--gold);
+  font-size:24px;
+}
+
+.small {
+  color:#647084;
+  font-size:12px;
+  line-height:1.5;
+}
+
+@media(max-width:650px) {
+  .search-grid,
+  .classes,
+  .booking-grid {
+    grid-template-columns:1fr;
+  }
+
+  .full {
+    grid-column:auto;
+  }
+
+  nav {
+    line-height:2;
+  }
+
+  .section {
+    padding:17px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    ABC UPPER CLASS
+    <span>TRAVEL BETTER. LIVE BETTER.</span>
+  </div>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#tickets">Book Ticket</a>
+    <a href="#routes">Routes</a>
+    <a href="#classes">Classes</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <a href="#booking" class="login">BOOK NOW</a>
+</header>
+
+<div class="hero" id="home">
+  <h1>ABC UPPER CLASS</h1>
+  <p>Travel Across Tanzania With Comfort & Safety.</p>
+
+  <div class="hero-bus">
+    <h2>ABC UPPER CLASS</h2>
+    <div class="bus-window">🚌 LUXURY COACH</div>
+  </div>
+
+  <div class="hero-stats">
+    50+ BUSES | NATIONWIDE COVERAGE | PREMIUM TRAVEL
+  </div>
+</div>
+
+<main>
+
+<section class="section" id="tickets">
+
+<h2>Find Your Bus Ticket</h2>
+
+<div class="search-grid">
+
+<div>
+<label>Departure Region</label>
+<select id="from">
+<option>Dar es Salaam</option>
+<option>Arusha</option>
+<option>Dodoma</option>
+<option>Tanga</option>
+<option>Mwanza</option>
+<option>Mbeya</option>
+<option>Morogoro</option>
+<option>Iringa</option>
+<option>Kilimanjaro</option>
+<option>Tabora</option>
+<option>Shinyanga</option>
+<option>Singida</option>
+<option>Ruvuma</option>
+<option>Mtwara</option>
+<option>Lindi</option>
+<option>Kigoma</option>
+<option>Geita</option>
+<option>Kagera</option>
+<option>Manyara</option>
+<option>Mara</option>
+<option>Njombe</option>
+<option>Rukwa</option>
+<option>Katavi</option>
+<option>Songwe</option>
+<option>Simiyu</option>
+<option>Pwani</option>
+</select>
+</div>
+
+<div>
+<label>Destination Region</label>
+<select id="to">
+<option>Arusha</option>
+<option>Dar es Salaam</option>
+<option>Dodoma</option>
+<option>Tanga</option>
+<option>Mwanza</option>
+<option>Mbeya</option>
+<option>Morogoro</option>
+<option>Iringa</option>
+<option>Kilimanjaro</option>
+<option>Tabora</option>
+<option>Shinyanga</option>
+<option>Singida</option>
+<option>Ruvuma</option>
+<option>Mtwara</option>
+<option>Lindi</option>
+<option>Kigoma</option>
+<option>Geita</option>
+<option>Kagera</option>
+<option>Manyara</option>
+<option>Mara</option>
+<option>Njombe</option>
+<option>Rukwa</option>
+<option>Katavi</option>
+<option>Songwe</option>
+<option>Simiyu</option>
+<option>Pwani</option>
+</select>
+</div>
+
+<div>
+<label>Travel Date</label>
+<input type="date" id="date">
+</div>
+
+<div>
+<label>Travel Class</label>
+<select id="class">
+<option>Economy</option>
+<option>Business</option>
+<option>VIP</option>
+</select>
+</div>
+
+</div>
+
+<button class="search-button" onclick="searchBus()">
+SEARCH AVAILABLE BUSES
+</button>
+
+<div class="result" id="searchResult"></div>
+
+</section>
+
+<section class="section" id="classes">
+
+<h2>Choose Your Travel Class</h2>
+
+<div class="classes">
+
+<div class="class-card">
+<h3>ECONOMY</h3>
+<p>Affordable and comfortable travel.</p>
+<div class="price">From 25,000 TZS</div>
+</div>
+
+<div class="class-card">
+<h3>BUSINESS</h3>
+<p>Extra comfort and spacious seating.</p>
+<div class="price">From 35,000 TZS</div>
+</div>
+
+<div class="class-card">
+<h3>VIP</h3>
+<p>Premium travel experience.</p>
+<div class="price">From 50,000 TZS</div>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="routes">
+
+<h2>Popular Routes</h2>
+
+<div class="table-scroll">
+<table>
+<tr>
+<th>Route</th>
+<th>Distance</th>
+<th>Journey Time</th>
+<th>Economy Fare</th>
+</tr>
+
+<tr><td>Dar - Arusha</td><td>640 km</td><td>10-12 hours</td><td>45,000 TZS</td></tr>
+<tr><td>Dar - Dodoma</td><td>450 km</td><td>6-7 hours</td><td>35,000 TZS</td></tr>
+<tr><td>Dar - Tanga</td><td>350 km</td><td>5-6 hours</td><td>30,000 TZS</td></tr>
+<tr><td>Dar - Mbeya</td><td>830 km</td><td>11-13 hours</td><td>55,000 TZS</td></tr>
+<tr><td>Dar - Mwanza</td><td>1,000 km</td><td>15-18 hours</td><td>65,000 TZS</td></tr>
+<tr><td>Dar - Morogoro</td><td>200 km</td><td>3-4 hours</td><td>20,000 TZS</td></tr>
+
+</table>
+</div>
+
+<p class="small">Demonstration fares and journey estimates. Confirm actual schedules and prices before selling tickets.</p>
+
+</section>
+
+<section class="section">
+
+<h2>Select Your Preferred Seats</h2>
+
+<p class="small">
+Choose a journey above, then select the seats you want.
+Red seats are already booked in this demonstration.
+</p>
+
+<div class="seat-area">
+
+<div class="seat-heading">
+<h3>🚌 ABC LUXURY COACH</h3>
+<strong>40 SEATS</strong>
+</div>
+
+<div class="legend">
+<div class="legend-item"><span class="dot available-dot"></span>Available</div>
+<div class="legend-item"><span class="dot booked-dot"></span>Booked</div>
+<div class="legend-item"><span class="dot selected-dot"></span>Selected</div>
+</div>
+
+<div class="bus-layout">
+
+<div class="driver">
+🚘 DRIVER / FRONT
+</div>
+
+<div class="seats" id="seatGrid"></div>
+
+<p class="small" style="text-align:center;margin-top:20px">
+FRONT OF BUS ↑
+</p>
+
+</div>
+
+<div class="seat-summary">
+
+<strong>Selected seats:</strong>
+<div id="selectedSeats">None selected</div>
+
+<strong>Number of seats:</strong>
+<span id="seatCount">0</span>
+
+<br>
+
+<strong>Price per seat:</strong>
+<span id="seatPrice">TZS 0</span>
+
+<br>
+
+<strong>Total:</strong>
+<span id="seatTotal">TZS 0</span>
+
+</div>
+
+<div class="seat-actions">
+<button onclick="clearSeats()" class="secondary">
+CLEAR SELECTION
+</button>
+<button onclick="goToBooking()">
+CONTINUE TO BOOKING
+</button>
+</div>
+
+</div>
+
+</section>
+
+<section class="section" id="booking">
+
+<h2>Passenger Booking Details</h2>
+
+<div class="booking-grid">
+
+<div>
+<label>Passenger Full Name</label>
+<input id="name" placeholder="Enter your name">
+</div>
+
+<div>
+<label>Phone Number</label>
+<input id="phone" type="tel" placeholder="Enter phone number">
+</div>
+
+<div>
+<label>Email Address</label>
+<input id="email" type="email" placeholder="Optional">
+</div>
+
+<div>
+<label>Number of Passengers</label>
+<input id="passengers" type="number" min="1" value="1">
+</div>
+
+<div class="full">
+<button onclick="bookTicket()">
+CONFIRM BOOKING REQUEST
+</button>
+</div>
+
+</div>
+
+<div class="result" id="bookingResult"></div>
+
+</section>
+
+</main>
+
+<footer id="contact">
+<strong>ABC UPPER CLASS</strong>
+<p>Travel Better. Live Better.</p>
+<p>Across Tanzania, We Connect You.</p>
+<p>Customer Support: Company contact details to be added.</p>
+<p>© 2026 ABC Upper Class. All Rights Reserved.</p>
+</footer>
+
+<script>
+
+const routes = {
+"Dar es Salaam-Arusha":[640,"10-12 hours",45000],
+"Dar es Salaam-Dodoma":[450,"6-7 hours",35000],
+"Dar es Salaam-Tanga":[350,"5-6 hours",30000],
+"Dar es Salaam-Mbeya":[830,"11-13 hours",55000],
+"Dar es Salaam-Mwanza":[1000,"15-18 hours",65000],
+"Dar es Salaam-Morogoro":[200,"3-4 hours",20000]
+};
+
+const multipliers = {
+Economy:1,
+Business:1.35,
+VIP:1.7
+};
+
+// Example occupied seats for demonstration
+const bookedSeats = [3,7,12,18,25,31,36];
+
+let selectedSeats = [];
+
+function money(value) {
+return "TZS " + Math.round(value).toLocaleString("en-US");
+}
+
+function currentPrice() {
+
+const from = document.getElementById("from").value;
+const to = document.getElementById("to").value;
+const cls = document.getElementById("class").value;
+
+const trip = routes[from+"-"+to] || routes[to+"-"+from];
+
+if(!trip) return 0;
+
+return trip[2] * multipliers[cls];
+
+}
+
+function createSeats() {
+
+const grid = document.getElementById("seatGrid");
+
+grid.innerHTML = "";
+
+for(let i=1;i<=40;i++) {
+
+const seat = document.createElement("button");
+
+seat.type = "button";
+seat.className = "seat";
+seat.textContent = String(i).padStart(2,"0");
+
+if(bookedSeats.includes(i)) {
+
+seat.classList.add("booked");
+seat.disabled = true;
+seat.title = "Already booked";
+
+} else {
+
+seat.title = "Select seat " + i;
+
+seat.addEventListener("click",function() {
+toggleSeat(i);
+});
+
+}
+
+if(i%4===2) {
+const aisle = document.createElement("div");
+aisle.className = "aisle";
+aisle.textContent = " ";
+grid.appendChild(seat);
+grid.appendChild(aisle);
+continue;
+}
+
+grid.appendChild(seat);
+
+}
+
+updateSeats();
+
+}
+
+function toggleSeat(number) {
+
+if(bookedSeats.includes(number)) return;
+
+if(selectedSeats.includes(number)) {
+
+selectedSeats = selectedSeats.filter(
+seat => seat !== number
+);
+
+} else {
+
+selectedSeats.push(number);
+
+}
+
+updateSeats();
+
+}
+
+function updateSeats() {
+
+document.querySelectorAll(".seat").forEach(button => {
+
+const number = Number(button.textContent);
+
+button.classList.toggle(
+"selected",
+selectedSeats.includes(number)
+);
+
+});
+
+const price = currentPrice();
+
+document.getElementById("selectedSeats").textContent =
+selectedSeats.length
+? selectedSeats.map(n=>String(n).padStart(2,"0")).join(", ")
+: "None selected";
+
+document.getElementById("seatCount").textContent =
+selectedSeats.length;
+
+document.getElementById("seatPrice").textContent =
+money(price);
+
+document.getElementById("seatTotal").textContent =
+money(price * selectedSeats.length);
+
+}
+
+function clearSeats() {
+
+selectedSeats = [];
+updateSeats();
+
+}
+
+function searchBus() {
+
+const from = document.getElementById("from").value;
+const to = document.getElementById("to").value;
+const cls = document.getElementById("class").value;
+const date = document.getElementById("date").value;
+
+const output = document.getElementById("searchResult");
+
+output.style.display = "block";
+
+if(from===to) {
+output.textContent = "Please choose different regions.";
+return;
+}
+
+const trip = routes[from+"-"+to] || routes[to+"-"+from];
+
+if(!trip) {
+output.textContent = "No demonstration fare available for this route yet.";
+return;
+}
+
+output.innerHTML = `
+<h3>JOURNEY DETAILS</h3>
+<p>From: ${from}</p>
+<p>Destination: ${to}</p>
+<p>Distance: ${trip[0]} km</p>
+<p>Estimated journey: ${trip[1]}</p>
+<p>Class: ${cls}</p>
+<p>Travel date: ${date || "Not selected"}</p>
+<h3>Ticket price: ${money(trip[2]*multipliers[cls])}</h3>
+<p>Select your preferred seats below.</p>
+`;
+
+selectedSeats = [];
+updateSeats();
+
+}
+
+function goToBooking() {
+
+if(selectedSeats.length===0) {
+alert("Please select at least one available seat.");
+return;
+}
+
+document.getElementById("passengers").value =
+selectedSeats.length;
+
+document.getElementById("booking").scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+function bookTicket() {
+
+const name = document.getElementById("name").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const email = document.getElementById("email").value.trim();
+
+const output = document.getElementById("bookingResult");
+
+output.style.display = "block";
+
+if(!name || !phone) {
+output.textContent = "Please enter your name and phone number.";
+return;
+}
+
+if(selectedSeats.length===0) {
+output.textContent = "Please select your seats first.";
+return;
+}
+
+const passengerCount = Number(
+document.getElementById("passengers").value
+);
+
+if(passengerCount !== selectedSeats.length) {
+output.textContent =
+"Passenger number must match the number of selected seats.";
+return;
+}
+
+const from = document.getElementById("from").value;
+const to = document.getElementById("to").value;
+const cls = document.getElementById("class").value;
+
+const trip = routes[from+"-"+to] || routes[to+"-"+from];
+
+if(!trip) {
+output.textContent = "Please search for a supported demonstration route first.";
+return;
+}
+
+const total = currentPrice() * selectedSeats.length;
+
+const safeName = name.replace(/[&<>"']/g,"");
+const safePhone = phone.replace(/[&<>"']/g,"");
+
+output.innerHTML = `
+<h3>BOOKING REQUEST PREPARED</h3>
+<p>Passenger: ${safeName}</p>
+<p>Phone: ${safePhone}</p>
+<p>Route: ${from} → ${to}</p>
+<p>Class: ${cls}</p>
+<p>Seats: ${selectedSeats.map(n=>String(n).padStart(2,"0")).join(", ")}</p>
+<p>Passengers: ${selectedSeats.length}</p>
+<h3>Total: ${money(total)}</h3>
+<p>Your demonstration booking request is ready.</p>
+<p>No actual ticket or reservation has been created.</p>
+`;
+
+}
+
+document.getElementById("class").addEventListener(
+"change",updateSeats
+);
+
+document.getElementById("from").addEventListener(
+"change",function(){
+selectedSeats=[];
+updateSeats();
+}
+);
+
+document.getElementById("to").addEventListener(
+"change",function(){
+selectedSeats=[];
+updateSeats();
+}
+);
+
+createSeats();
+
+</script>
+
+</body>
+</html>
